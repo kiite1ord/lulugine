@@ -1,0 +1,150 @@
+@media (max-width: 2000px) {
+  .main_keyword .hashtag {
+    display: flex;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 1200px) {
+
+  /* 메인 슬라이드 모바일 반응형 */
+  .SC01{
+    max-width: 1903px;
+    width: 100%;
+    height: 500px;
+    position:relative;
+    margin-bottom: 20px;
+  }
+  .main_wrap{
+    display: none;
+  }
+  .mo_main_wrap{
+    display: block !important;
+  }
+  #header.header_fixed {
+    background: none;
+    box-shadow: none;
+  }
+  #header .inner{
+    height: 55px;
+  }
+
+  #header .inner h1 img {
+    width: 65%;
+    max-height: 72px;
+  }
+
+  .ft_info .ft_inner {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .ft_info .ft_inner .right{
+    margin-top: 15px;
+  }
+  .bs_wrap .icon .button{
+    display: none;
+  }
+  .bs_wrap{
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: 0 auto;
+    margin: 0px auto 50px;
+  }
+  .bs_box{
+    width: 45%;
+    margin: 12px;
+    position: relative;
+    text-align: left;
+  }
+  .bs_txt{
+    margin: 0;
+  }
+}
+@media (max-width: 900px) {
+  .topMenu{
+    display: none;
+  }
+  #floating{
+    display: none;
+  }
+  
+  .main_keyword .hashtag {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+
+@media (max-width: 750px) {
+  .section {
+    padding: 3% 3%;
+  }
+  .banner .item .txt h3 {
+    font-size: 3vh;
+  }
+  .banner .item .txt {
+    font-weight: bold;
+    padding: 15px 22px;
+  }
+  .bs_box{
+    width: 40%;
+  }
+  .main_keyword .hashtag a{
+    font-size: 15px;
+    font-weight: bold;
+    padding: 0 15px;
+    margin-right: 3px;
+  }
+  .eventSlide {
+    width: 85%;
+  }
+  .eventSlide li {
+    width: 280px !important;
+  }
+  .eventBtn{
+    display: none;
+  }
+
+  .SC06{
+    height: 500px;
+  }
+  .SC07{
+    height: 450px;
+    margin-top: 20px;
+  }
+  .sns{
+    width: 140px;
+    height: 140px;
+  }
+  .reviewSlide li {
+    width: 33% !important;
+  }
+  .reviewSlide {
+    height: 50%;
+  }
+  .reviewSlide li .txt {
+    padding: 10px;
+  }
+
+  .reviewSlide li .txt .link_more{
+    display: none;
+  }
+}
+
+
+@media (max-width: 640px) {
+  .banner .item .txt h3 {
+    font-size: 18px;
+  }
+  .banner .item {
+    margin: 4px;
+  }
+  .video_wrap {
+    height: 500px;
+    margin-bottom: 15px;
+  }
+}

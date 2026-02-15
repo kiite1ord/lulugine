@@ -1,0 +1,2152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>룰루진 (Lulugine) - The Beauty Engine</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"/>
+    
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
+    <!-- swiper -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.3/swiper-bundle.min.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Swiper/11.0.3/swiper-bundle.min.js"></script>
+
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/mediaquery.css">
+
+    <script>
+        $(document).ready(function(){
+            $(window).scroll(function(){
+
+                var scrollValue = $(document).scrollTop(); 
+                console.log(scrollValue); 
+                // 상단 메뉴
+                var top_num = $(window).scrollTop();
+                if(top_num == 0){
+                    $(".fixed_btn").fadeOut(200);
+                    $(".top_popup").slideDown(100);
+                }else if(top_num > 0){
+                    $(".top_popup").slideUp(100);
+                    $(".fixed_btn").fadeIn(300);
+                }
+
+                // 스크롤 이벤트
+                $('.slideUp').each( function(){
+                    // Best Sellers
+                    var of_object = $(".SC02").offset().top + $(".SC02").outerHeight();
+                    var of_window = $(window).scrollTop() + $(window).height();
+
+                    if( of_window > of_object/1.5){
+                        $(".SC02").animate({'opacity':'1','margin-top':'0px'},1000);
+                    }
+
+                    // Event
+                    var of_object = $(".SC05").offset().top + $(".SC05").outerHeight();
+                    var of_window = $(window).scrollTop() + $(window).height();
+
+                    if( of_window > of_object/1.4){
+                        $(".SC05").animate({'opacity':'1','margin-top':'0px'},1000);
+                    }
+
+                    // review
+                    var of_object = $(".SC06").offset().top + $(".SC06").outerHeight();
+                    var of_window = $(window).scrollTop() + $(window).height();
+
+                    if( of_window > of_object/1.2){
+                        $(".SC06").animate({'opacity':'1','margin-top':'0px'},1000);
+                    }
+                }); 
+
+                // banner
+                $('.banner_act').each( function(){
+                    var of_object = $(".SC04").offset().top + $(".SC04").outerHeight();
+                    var of_window = $(window).scrollTop() + $(window).height();
+
+                    if(of_window > of_object/1.2){
+                        $(".item01").animate({"left":"0", "opacity":"1"});
+                        $(".item02").animate({"top":"0", "width":"404px", "opacity":"1"});
+                        $(".item03").animate({"right":"0", "opacity":"1"});
+                    }
+                }); 
+
+                // insta
+                $('.popUp').each( function(){
+                    var of_object = $(".SC07").offset().top + $(".SC07").outerHeight();
+                    var of_window = $(window).scrollTop() + $(window).height();
+
+                    if( of_window > of_object/1){
+                        $(".sns_wrap").addClass("scale");
+                    }
+                }); 
+
+            });
+            
+            
+
+            $(".popup_btn").click(function(){
+                $(".top_popup").slideUp(300);
+            });
+
+            // top_popup 슬라이드
+            $('.slick-list').slick({
+                autoplay: true,
+                infinite: true,
+                vertical: true,
+                speed: 1000,
+                autoplaySpeed: 2000,
+                draggable: true,
+                arrows: false,
+                pauseOnHover: true,
+            });
+
+            // 메뉴 탭
+            var tab_idx = 0;
+            $(".tab").mouseover(function(){
+                var drop = $(".tab").index(this);
+                tab_idx = drop;
+                $(".dropMenu").eq(tab_idx).css("opacity","1");
+            }).mouseleave(function(){
+                $(".dropMenu").eq(tab_idx).css("opacity","0");
+            });
+
+            // 플로팅 배너
+            // 기본 위치(top)값
+
+            // scroll 인식
+            $(window).scroll(function() {
+                // 현재 스크롤 위치
+                var fltPosition = $(window).scrollTop();
+                var hei = $('.SC07').outerHeight();
+                var bannerTop = fltPosition - hei + "px";
+
+                //이동 애니메이션
+                if(fltPosition >= 500 && fltPosition <= 1175){
+                    $("#floating").stop().animate({
+                        "top" : bannerTop
+                    }, 800);
+                }
+            }).scroll();
+    
+            // main 슬라이더
+            new Swiper('.main_wrap',{ 
+                slidesPerView: 1, // 한 슬라이드에 보여줄 갯수
+                loop: true,
+                allowTouchMove : true,
+                centeredSlides: true,
+                speed: 500,
+                autoplay: {
+                    delay: 5000,
+                },
+                pagination: {
+                    el: '.swiper-pagination',
+                    clickable: true
+                },
+                observer : true,
+                observeParents : true    
+            });
+
+            // main mo 슬라이더
+            new Swiper('.mo_main_wrap',{ 
+                slidesPerView: 1, // 한 슬라이드에 보여줄 갯수
+                loop: true,
+                allowTouchMove : true,
+                centeredSlides: true,
+                speed: 500,
+                autoplay: {
+                    delay: 5000,
+                },
+                pagination: {
+                    el: '.mo_swiper-pagination',
+                    clickable: true
+                },
+                observer : true,
+                observeParents : true    
+            });
+
+            // Best Sellers
+            var bs_idx = 0;
+            $(".bs_box").mouseover(function(){
+                var bs_hover = $(".bs_box").index(this);
+                bs_idx = bs_hover
+                $(".icon").eq(bs_idx).fadeIn(200);
+            }).mouseleave(function(){
+                $(".icon").eq(bs_idx).fadeOut(200);
+            });
+
+            // banner
+            var item_idx = 0;
+            $(".item").mouseover(function(){
+                var item_hover = $(".item").index(this);
+                item_idx = item_hover;
+                $(".txt h3").eq(item_idx).css("color","#fff");
+                $(".view").eq(item_idx).css("opacity","1");
+            }).mouseleave(function(){
+                $(".txt h3").eq(item_idx).css("color","#222");
+                $(".view").eq(item_idx).css("opacity","0");
+            });
+            
+            // event 슬라이더
+            new Swiper('.eventSlide',{ 
+                slidesPerView: 3, // 한 슬라이드에 보여줄 갯수
+                loop: true,
+                loopedSlides: 1,
+                allowTouchMove : true,
+                speed: 500,
+                autoplay: {
+                    delay: 5000,
+                    disableOnInteraction: false // 쓸어 넘기거나 버튼 클릭 시 자동 슬라이드 정지.
+                },
+                navigation: {// 버튼 사용자 지정
+                    nextEl: '#event_next',
+                    prevEl: '#event_prev',
+                }
+            });
+    
+            // review 슬라이더
+            new Swiper('.reviewSlide',{ 
+                slidesPerView: 5, // 한 슬라이드에 보여줄 갯수
+                loop: true,
+                allowTouchMove : true,
+                centeredSlides: true,
+            });
+    
+            // 상단 올라가기 버튼
+            $(".fixed_btn").click(function(){
+                $("html").animate({
+                    scrollTop: 0
+                });
+            });
+        });
+    </script>
+</head>
+
+<body>
+    <!-- top 메뉴 -->
+    <div class="top_navi">
+        <div id="header" class="header_fixed">   
+            <!-- 상단 팝업 -->
+            <div class="top_popup">
+                <ul class="slick-list">
+                    <li><p>신규회원 가입시 10% 할인쿠폰+무료배송 쿠폰을 드립니다!</p></li>
+                    <li><p>신규회원 가입시 10% 할인쿠폰+무료배송 쿠폰을 드립니다!</p></li>
+                    <li><p>신규회원 가입시 10% 할인쿠폰+무료배송 쿠폰을 드립니다!</p></li>
+                </ul>
+                <!-- <a><p>신규회원 가입시 10% 할인쿠폰+무료배송 쿠폰을 드립니다!</p></a> -->
+                <span class="popup_btn">
+                    <img src="img/logo/close_btn.png" alt="" title="닫기">
+                </span>
+            </div>
+            <div class="inner">
+                <!-- * 로고 * -->
+                <h1>
+                    <a>
+                        <img src="./img/logo/luluginelogo.png" alt="룰루진">
+                    </a>
+                </h1>
+                
+                <!-- * 상단 카테고리메뉴 * -->
+                <div class="topMenu">
+                    <nav id="category">
+                        <ul class="menu_tab">
+                            <li class="tab">
+                                <a>BRAND</a>
+                                <ul class="dropMenu">
+                                    <li>
+                                        <a> Brand Story</a>
+                                    </li>
+                                    <li>
+                                        <a> 룰루진 성분 철학</a>
+                                    </li>
+                                    <li>
+                                        <a> Technical Board</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li class="tab">
+                                <a>SHOP</a>
+                                <ul class="dropMenu">
+                                    <li>
+                                        <a>Best</a>
+                                    </li>
+                                    <li>
+                                        <a>All</a>
+                                    </li>
+                                    <li>
+                                        <a>Basic Care</a>
+                                    </li>
+                                    <li>
+                                        <a>Special Care</a>
+                                    </li>
+                                    <li>
+                                        <a>Gift/Kit</a>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li>
+                                <a>REVIEW</a>
+                            </li>
+                            <li class="tab">
+                                <a>COMMUNITY</a>
+                                <ul class="dropMenu">
+                                    <li>
+                                        <a>Notice</a>
+                                    </li>
+                                    <li>
+                                        <a>Review</a>
+                                    </li>
+                                    <li>
+                                        <a>Q&amp;A</a>
+                                    </li>
+                                    <li>
+                                        <a>Event</a>
+                                    </li>
+                                    <li>
+                                        <a>FAQ</a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </nav>
+                </div> 
+                
+                <a style="font-size: 20px;"><i class="fa-solid fa-bars"></i></a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- main -->
+    <div class="SC01">
+        <div class="swiper-container01 main_wrap">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide main_box">
+                    <img src="./img/main02.jpg" alt="" id="slider" width="100%">
+                    <div class="main_inner_txt">
+                        <h3 style="font-weight: 700;">
+                            <span>The beauty engine</span>
+                            <br>
+                            룰루진 엘리트 스킨코트 3.0 
+                            <br>
+                            필링 마스터 고수 고수패드
+                        </h3>
+                        <p>
+                            각질 제거 진정 마스터 <br>
+                            고수 패드 하나면 각질 걱정 끝!<br>
+                            각질제거부터 피부 진정까지 한 번에 할 수 있어요.
+                        </p>
+                        <a class="gBtn">MORE VIEW
+                        </a>
+                    </div>
+                </div>
+    
+                <div class="swiper-slide main_box">
+                    <img src="./img/main03.jpg" alt="" id="slider" width="100%">
+                    <div class="main_inner_txt">
+                        <h3 style="font-weight: 700;">
+                            <span>The beauty engine</span>
+                            <br>
+                            룰루진 엘리트 바디코트 3.0 
+                            <br>
+                            다이나세라 AI 바디로션
+                        </h3>
+                        <p>
+                            끈적임 없는 부드러운 바디로션<br>
+                            풍부한 보습성분과 세라마이드NP 성분으로<br>
+                            피부에 옷을 입은 듯 건강한 피부장벽으로 가꾸어 줍니다.
+                        </p>
+                        <a class="gBtn">MORE VIEW</a>
+                    </div>
+                </div>
+    
+                <div class="swiper-slide main_box">
+                    <img src="./img/main04.jpg" alt="" id="slider" width="100%">
+                    <div class="main_inner_txt">
+                        <h3 style="font-weight: 700;">
+                            <span>The beauty engine</span>
+                            <br>
+                            룰루진 엘리트 스킨코트 3.0 
+                            <br>
+                            밸런싱 멜로우 클렌징젤
+                        </h3>
+                        <p>
+                            쫀쫀 거품 세정<br>
+                            룰루진만의 독점 성분으로 수분은 지켜주고<br>
+                            자극은 줄인 순둥이 클렌징젤을 경험해보세요.
+                        </p>
+                        <a class="gBtn">MORE VIEW</a>
+                    </div>
+                </div>
+    
+                <div class="swiper-slide main_box">
+                    <img src="./img/main05.jpg" alt="" id="slider" width="100%">
+                    <div class="main_inner_txt">
+                        <h3 style="font-weight: 700;">
+                            <span>The beauty engine</span>
+                            <br>
+                            룰루진 엘리트 스킨코트 3.0 
+                            <br>
+                            워터 코어 에너지 앰플
+                        </h3>
+                        <p>
+                            즉각적인 진정 보습 효과<br>
+                            자연유래 성분과 룰루진만의 독점 성분으로<br>
+                            즉각적인 진정과 보습 효과를 경험해보세요.
+                        </p>
+                        <a class="gBtn">MORE VIEW</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+
+        <!-- 모바일 버전 -->
+        <div class="swiper-container01 mo_main_wrap" style="display: none;">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide mo_main_box">
+                    <img src="./img/mo/main02.jpg" alt="" id="slider" width="100%">
+                    <div class="mo_main_inner_txt">
+                        <h3 style="font-weight: 700;">
+                            <span>The beauty engine</span>
+                        </h3>
+                        <p>
+                            고수패드, 필링 마스터 패드
+                        </p>
+                        <a class="gBtn">MORE VIEW
+                        </a>
+                    </div>
+                </div>
+    
+                <div class="swiper-slide mo_main_box">
+                    <img src="./img/mo/main03.jpg" alt="" id="slider" width="100%">
+                    <div class="mo_main_inner_txt">
+                        <h3 style="font-weight: 700;">
+                            <span>The beauty engine</span>
+                        </h3>
+                        <p>
+                            다이나세라 AI 바디로션
+                        </p>
+                        <a class="gBtn">MORE VIEW</a>
+                    </div>
+                </div>
+    
+                <div class="swiper-slide mo_main_box">
+                    <img src="./img/mo/main04.jpg" alt="" id="slider" width="100%">
+                    <div class="mo_main_inner_txt">
+                        <h3 style="font-weight: 700;">
+                            <span>The beauty engine</span>
+                        </h3>
+                        <p>
+                            밸런싱 멜로우 클렌징젤
+                        </p>
+                        <a class="gBtn">MORE VIEW</a>
+                    </div>
+                </div>
+    
+                <div class="swiper-slide mo_main_box">
+                    <img src="./img/mo/main05.jpg" alt="" id="slider" width="100%">
+                    <div class="mo_main_inner_txt">
+                        <h3 style="font-weight: 700;">
+                            <span>The beauty engine</span>
+                        </h3>
+                        <p>
+                            워터 코어 에너지 앰플
+                        </p>
+                        <a class="gBtn">MORE VIEW</a>
+                        
+                    </div>
+                </div>
+            </div>
+            <div class="mo_swiper-pagination"></div>
+        </div>
+    </div>
+
+    <!-- best sellers -->
+    <div class="section SC02 slideUp">
+        <!-- 플로팅 배너 -->
+        <div id="floating" style="top: 0;">
+            <div class="flt_wrap">
+                <h2>
+                    <a>VIEW</a>
+                </h2>
+                <ul>
+                    <li class="flt_img">
+                        <a>
+                            <img src="./img/Review/a.jpg" alt="">
+                        </a>
+                    </li>
+                    <li class="flt_img">
+                        <a>
+                            <img src="./img/Review/b.jpg" alt="">
+                        </a>
+                    </li>
+                </ul>
+                <p class="flt_btn">
+                    <i class="fa-solid fa-angle-up" style="color: #ffffff;"></i>
+                    <i class="fa-solid fa-angle-down" style="color: #ffffff;"></i>
+                </p>
+            </div>
+        </div>
+        <div>
+            <div class="title">
+                <span>Best Sellers</span>
+                <span class="sub">룰루진의 베스트 셀러 상품을 만나보세요.</span>
+            </div>
+            <div class="bs_wrap">
+                <div class="bs_box">
+                    <div class="bs_img">
+                        <img src="./img/BestSellers/BS_01.gif" alt="">
+                    </div>
+                    <div class="icon">
+                        <div class="button">
+                            <div class="option"></div> 
+                            <img src="./img/logo/bs_like.png">
+                            <img src="./img/logo/bs_search.png"> 
+                            <img src="./img/logo/bs_cart.png" >
+                            <img src="./img/logo/bs_rec.png">
+                        </div>
+                    </div>
+                    <div class="bs_txt">
+                        <strong>
+                            <span style="font-size:18px;color:#000000;font-weight:bold;">트리진세노믹스 매끈보들 클렌징젤 160ml, 룰루진 엘리트</span>
+                        </strong>
+                    </div>
+                    <div class="bs_txt">
+                        <span style="font-size:14px;color:#555555;">수분은 지켜주고 자극은 줄인 촉촉 깔끔 순둥이 클렌징젤</span>
+                    </div>
+                    <div class="bs_txt">
+                        <span style="font-size:16px;color:#333333;text-decoration:line-through;">26,000원</span>
+                    </div>
+                    <div class="bs_txt">
+                        <span style="font-size:18px;color:#000333;font-weight:bold;">블프특별가
+                            <span style="font-size:18px;color:#000333;font-weight:bold;">13,000원 
+                                <span style="font-size:20px;color:#ff339c;">50%</span>
+                            </span>
+                        </span>
+                    </div>
+                    <div class="bs_txt">
+                        <strong class="bs_title">
+                            <span style="font-size:14px !important;color: #555 !important;">Review : 36</span>
+                        </strong>
+                    </div>
+                </div>
+
+                <div class="bs_box">
+                    <div class="bs_img">
+                        <img src="./img/BestSellers/BS_02.gif" alt="">
+                    </div>
+                    <div class="icon">
+                        <div class="button">
+                            <div class="option"></div> 
+                            <img src="./img/logo/bs_like.png">
+                            <img src="./img/logo/bs_search.png"> 
+                            <img src="./img/logo/bs_cart.png" >                
+                            <img src="./img/logo/bs_rec.png">
+                        </div>
+                    </div>
+                    <div class="bs_txt">
+                        <strong>
+                            <span style="font-size:18px;color:#000000;font-weight:bold;">히아루로닉 수분 진정 에너지 앰플 30ml, 룰루진 엘리트</span>
+                        </strong>
+                    </div>
+                    <div class="bs_txt">
+                        <span style="font-size:14px;color:#555555;">예민한 피부에 즉각적인 진정과 수분 충전 앰플</span>
+                    </div>
+                    <div class="bs_txt">
+                        <span style="font-size:16px;color:#333333;text-decoration:line-through;">43,000원</span>
+                    </div>
+                    <div class="bs_txt">
+                        <span style="font-size:18px;color:#000333;font-weight:bold;">블프특별가
+                            <span style="font-size:18px;color:#000333;font-weight:bold;">30,100원 
+                                <span style="font-size:20px;color:#ff339c;">30%</span>
+                            </span>
+                        </span>
+                    </div>
+                    <div class="bs_txt">
+                        <strong class="bs_title">
+                            <span style="font-size:14px !important;color: #555 !important;">Review : 35</span>
+                        </strong>
+                    </div>
+                </div>
+
+                <div class="bs_box">
+                    <div class="bs_img">
+                        <img src="./img/BestSellers/BS_03.gif" alt="">
+                    </div>
+                    <div class="icon">
+                        <div class="button">
+                            <div class="option"></div> 
+                            <img src="./img/logo/bs_like.png">
+                            <img src="./img/logo/bs_search.png"> 
+                            <img src="./img/logo/bs_cart.png" >                
+                            <img src="./img/logo/bs_rec.png">
+                        </div>
+                    </div>
+                    <div class="bs_txt">
+                        <strong>
+                            <span style="font-size:18px;color:#000000;font-weight:bold;">100시간 세라마이드 바디코팅 로션 120ml, 룰루진 엘리트</span>
+                        </strong>
+                    </div>
+                    <div class="bs_txt">
+                        <span style="font-size:14px;color:#555555;">부드럽고 매끈한 발림성으로 사계절 촉촉 데일리 바디로션</span>
+                    </div>
+                    <div class="bs_txt">
+                        <span style="font-size:16px;color:#333333;text-decoration:line-through;">28,000원</span>
+                    </div>
+                    <div class="bs_txt">
+                        <span style="font-size:18px;color:#000333;font-weight:bold;">블프특별가
+                            <span style="font-size:18px;color:#000333;font-weight:bold;">19,600원 
+                                <span style="font-size:20px;color:#ff339c;">30%</span>
+                            </span>
+                        </span>
+                    </div>
+                    <div class="bs_txt">
+                        <strong class="bs_title">
+                            <span style="font-size:14px !important;color: #555 !important;">Review : 36</span>
+                        </strong>
+                    </div>
+                </div>
+
+                <div class="bs_box">
+                    <div class="bs_img">
+                        <img src="./img/BestSellers/BS_04.gif" alt="">
+                    </div>
+                    <div class="icon">
+                        <div class="button">
+                            <div class="option"></div> 
+                            <img src="./img/logo/bs_like.png">
+                            <img src="./img/logo/bs_search.png"> 
+                            <img src="./img/logo/bs_cart.png" >
+                            <img src="./img/logo/bs_rec.png">
+                        </div>
+                    </div>
+                    <div class="bs_txt">
+                        <strong>
+                            <span style="font-size:18px;color:#000000;font-weight:bold;">각질, 모공 마스터 고수 패드 70매, 룰루진 엘리트</span>
+                        </strong>
+                    </div>
+                    <div class="bs_txt">
+                        <span style="font-size:14px;color:#555555;">필링과 보습을 한번에! 고수추출물 30,000ppm 함유</span>
+                    </div>
+                    <div class="bs_txt">
+                        <span style="font-size:16px;color:#333333;text-decoration:line-through;">27,000원</span>
+                    </div>
+                    <div class="bs_txt">
+                        <span style="font-size:18px;color:#000333;font-weight:bold;">블프특별가
+                            <span style="font-size:18px;color:#000333;font-weight:bold;">18,900원 
+                                <span style="font-size:20px;color:#ff339c;">30%</span>
+                            </span>
+                        </span>
+                    </div>
+                    <div class="bs_txt">
+                        <strong class="bs_title">
+                            <span style="font-size:14px !important;color: #555 !important;">Review : 42</span>
+                        </strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- video -->
+    <div class="SC03">
+        <a>
+            <div class="video_wrap">
+                <iframe src="https://www.youtube.com/embed/uIvJkgKCJOM?autoplay=1&amp;mute=1&amp;controls=0&amp;playlist=uIvJkgKCJOM&amp;loop=1&amp;modestbranding=1" frameborder="0"></iframe>
+            </div>
+        </a>
+    </div>
+
+    <!-- banner -->
+    <div class="section SC04 banner_act" style="margin-bottom: 20px;">
+            <div class="title sub_title" style="margin-bottom: 20px;">
+                <span>All About Beauty Line</span>
+                <span class="sub">지금 가장 사랑받는 인기 상품들을 만나보세요.</span>
+            </div>
+            <div class="main_keyword" style="margin-bottom: 20px;">
+                <div class="hashtag">
+                    <div class="has_tit">
+                        <span class="hashtag_tit">#인기 키워드</span>
+                    </div>
+                    <div class="has_sub">
+                        <a>고수패드</a>
+                        <a>앰플</a>
+                        <a>바디로션</a>
+                        <a>클렌징</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="banner">
+                <div class="inner_flex">
+                    <div class="item item01">
+                        <div class="img_area">
+                            <img src="./img/AllAbout/banner_01.jpg">
+                        </div>
+                        <div class="txt">
+                            <span class="view">MORE VIEW 
+                                <i class="fa-solid fa-arrow-right-long" style="color: #fff;"></i>
+                            </span>
+                            <h3>Basic Care</h3>
+                        </div>
+                    </div>
+                    <div class="item item02">
+                        <div class="img_area">
+                            <img src="./img/AllAbout/banner_02.jpg">
+                        </div>
+                        <div class="txt">
+                            <span class="view">MORE VIEW 
+                                <i class="fa-solid fa-arrow-right-long" style="color: #fff;"></i>
+                            </span>
+                            <h3>Special Care</h3>
+                        </div>
+                    </div>
+                    <div class="item item03">
+                        <div class="img_area">
+                            <img src="./img/AllAbout/banner_03.jpg">
+                        </div>
+                        <div class="txt">
+                            <span class="view">MORE VIEW 
+                                <i class="fa-solid fa-arrow-right-long" style="color: #fff;"></i>
+                            </span>
+                            <h3>Gift&amp;Kit</h3>
+                        </div>
+                    </div>
+                </div>    
+            </div>
+    </div>
+    
+    <!-- event -->
+    <div class="section SC05 slideUp" style="padding: 0;">
+        <div class="title">
+            <span>Event</span>
+            <span class="sub">룰루진의 다양한 소식과 이벤트를 확인하세요.</span>
+        </div>
+
+        <div class="swiper-container eventSlide" style="border-top: 1px solid #eee;">
+            <div class="swiper-wrapper">
+                <li class="swiper-slide">
+                    <div class="txt">  
+                        <span class="cate"></span>
+                        <h3 class="subject">
+                            <a>트러블 케어 3종(고수패드, 클렌징젤, 앰플) 샘플</a>
+                        </h3>
+                        <p class="cont">트러블 케어 3종(고수패드, 클렌징젤, 앰플) 샘플, 배송비만 결제로 지금 바로 체험해보세요!샘플 확인하기</p>
+                        <span class="date">2023-11-09</span>
+                    </div>
+                    <div class="event_img ">
+                        <a>
+                            <img src="./img/Event/event_01.jpg" alt="">
+                        </a>
+                    </div>
+                </li>
+
+                <li class="swiper-slide" >
+                    <div class="txt">  
+                        <span class="cate"></span>
+                        <h3 class="subject">
+                            <a>룰루진 응원 메시지 이벤트</a>
+                        </h3>
+                        <p class="cont">룰루진 브랜드 영상 확인하기</p>
+                        <span class="date">2023-09-28</span>
+                    </div>
+                    <div class="event_img ">
+                        <a>
+                            <img src="./img/Event/event_02.jpg" alt="">
+                        </a>
+                    </div>
+                </li>
+
+                <li class="swiper-slide">
+                    <div class="txt">  
+                        <span class="cate"></span>
+                        <h3 class="subject">
+                            <a>항저우 아시아 게임 국가대표 응원 메시지 이벤트</a>
+                        </h3>
+                        <p class="cont">룰루진 브랜드 영상 확인하기</p>
+                        <span class="date">2023-09-13</span>
+                    </div>
+                    <div class="event_img ">
+                        <a>
+                            <img src="./img/Event/event_03.jpg" alt="">
+                        </a>
+                    </div>
+                </li>
+
+                <li class="swiper-slide">
+                    <div class="txt">  
+                        <span class="cate"></span>
+                        <h3 class="subject">
+                            <a>룰루진 공식몰 리뉴얼 오픈 프로모션</a>
+                        </h3>
+                        <p class="cont">룰루진 공식몰 리뉴얼 오픈, 회원가입과 동시에 다양한 혜택을 확인하세요!&nbsp;</p>
+                        <span class="date">2023-09-14</span>
+                    </div>
+                    <div class="event_img ">
+                        <a>
+                            <img src="./img/Event/event_04.jpg" alt="">
+                        </a>
+                    </div>
+                </li>
+                
+                <li class="swiper-slide">
+                    <div class="txt">  
+                        <span class="cate"></span>
+                        <h3 class="subject">
+                            <a>항저우 아시아 게임 국가대표 응원 메시지 이벤트</a>
+                        </h3>
+                        <p class="cont">룰루진 브랜드 영상 확인하기</p>
+                        <span class="date">2023-09-21</span>
+                    </div>
+                    <div class="event_img ">
+                        <a>
+                            <img src="./img/Event/event_05.jpg" alt="">
+                        </a>
+                    </div>
+                </li>
+            </div>
+            <div class="btn">
+                <a href="/board/gallery/list.html?board_no=8" class="gBtn">
+                    MORE VIEW 
+                    <i class="fa-solid fa-arrow-right-long" style="color: #595959;"></i>
+                </a>
+            </div>
+            
+        </div>
+        <div class="eventBtn" id="event_prev" style="right: 38%;">
+            <i class="fa-solid fa-angle-left"></i>
+        </div>
+        <div class="eventBtn" id="event_next" style="left: 38%;">
+            <i class="fa-solid fa-angle-right"></i>
+        </div>
+    </div>
+
+    <!-- review -->
+    <div class="section SC06 slideUp">
+        <div class="inner">
+            <div class="title">
+                <span>Review</span>
+                <span class="sub">고객님의 솔직한 리뷰를 확인하세요.</span>
+            </div>
+
+            <div class="swiper-container reviewSlide" style="border-top:0">
+                <ul class="swiper-wrapper">
+                    <li class="swiper-slide">
+                        <div class="review_img">
+                            <a>
+                                <img src="./img/Review/a.jpg" alt="">
+                            </a>
+                        </div>
+                        <div class="txt">  
+                            <div class="tit_box">
+                            	<div class="tit_img">
+                                   <a>
+                                    <img src="./img/Review/review_01.jpeg" alt="">
+                                </a>
+                        		</div>
+                                <div class="tit_pd">
+                                    <p>트리진세노믹스 매끈보들 클렌징젤 160ml, 룰루진 엘리트</p>
+                                    <div class="point_wrap">
+                                        <span>
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                        </span>
+                                    </div>
+                        		</div>
+                            </div>
+                            <h3 class="subject">
+                                <a>짱!!!</a>
+                            </h3>
+                            <span class="cate"></span>
+                            <p class="cont">요즘 날씨가 너무 춥고 건조해서 보습에 좋은 클렌징젤을 계속 찾고 있었는데요. 이 멜로우 클렌징젤이 진짜 마음에 들어요!향이 좋고 부드럽고 촉촉해요!!진짜 짱입니다~~</p>
+                            <a class="link_more">
+                                <i class="fa-regular fa-plus" style="color: #7d7d7d;"></i>
+                            </a>
+                        </div>
+                    </li>
+
+                    <li class="swiper-slide">
+                        <div class="review_img">
+                            <a>
+                                <img src="./img/Review/b.jpg" alt="">
+                            </a>
+                        </div>
+                        <div class="txt">  
+                            <div class="tit_box">
+                            	<div class="tit_img">
+                                   <a>
+                                    <img src="./img/Review/review_02.jpeg" alt="">
+                                </a>
+                        		</div>
+                                <div class="tit_pd">
+                                    <p>히아루로닉 수분 진정 에너지 앰플 30ml, 룰루진 엘리트</p>
+                                    <div class="point_wrap">
+                                        <span>
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                        </span>
+                                    </div>
+                        		</div>
+                            </div>
+                            <h3 class="subject">
+                                <a>되게 촉촉해요!</a>
+                            </h3>
+                            <span class="cate"></span>
+                            <p class="cont">제 피부 원래는 건조한 편인데 요즘 날씨 추워져서 더 심해졌더라구요. 그래서 롤루진의 에너지 앰플 사용해보았어요! 신기하게 덜 건조하는것뿐만 아니라 피부도 부드라워진것같아요!</p>
+                            <a class="link_more">
+                                <i class="fa-regular fa-plus" style="color: #7d7d7d;"></i>
+                            </a>
+                        </div>
+                    </li>
+
+                    <li class="swiper-slide">
+                        <div class="review_img">
+                            <a>
+                                <img src="./img/Review/c.jpg" alt=""></a>
+                        </div>
+                        <div class="txt">  
+                            <div class="tit_box">
+                            	<div class="tit_img">
+                                   <a>
+                                    <img src="./img/Review/review_03.jpeg" alt="">
+                                </a>
+                        		</div>
+                                <div class="tit_pd">
+                                    <p>각질, 모공 마스터 고수 패드 70매, 룰루진 엘리트</p>
+                                    <div class="point_wrap">
+                                        <span>
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                        </span>
+                                    </div>
+                        		</div>
+                            </div>
+                            <h3 class="subject">
+                                <a>진짜 좋아요!</a>
+                            </h3>
+                            <span class="cate"></span>
+                            <p class="cont">너무 바빠서 피부 제대로 관리를 못했는데요. 요즘 날씨 추워서 그런지 피부결이 울퉁불퉁해보이네요..룰루진의 고수 패드를 사용해보니 좀 개선이 된것같아요! 진짜 너무 좋아요!!</p>
+                            <a class="link_more">
+                                
+                                <i class="fa-regular fa-plus" style="color: #7d7d7d;"></i>
+                            </a>
+                        </div>
+                    </li>
+
+                    <li class="swiper-slide">
+                        <div class="review_img">
+                            <a href="/article/review/4/231/">
+                                <img src="./img/Review/d.jpg" alt=""></a>
+                            </a>
+                        </div>
+                        <div class="txt">  
+                            <div class="tit_box">
+                            	<div class="tit_img">
+                                    <a href="/article/review/4/231/">
+                                        <img src="./img/Review/review_04.jpeg" alt="">
+                                    </a>
+                        		</div>
+                                <div class="tit_pd">
+                                    <p>100시간 세라마이드 바디코팅 로션 120ml, 룰루진 엘리트</p>
+                                    <div class="point_wrap">
+                                        <span>
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                        </span>
+                                    </div>
+                        		</div>
+                            </div>
+                            <h3 class="subject">
+                                <a href="/article/review/4/231/">강추!</a>
+                            </h3>
+                            <span class="cate"></span>
+                            <p class="cont">피부에 진정의 효과가 좋다고 해서 사용해보았어요!2주 써보니까 요즘 피부 진짜 덜 건조하고 안 간지럽네요! 너무 추천해요~</p>
+                            <a href="/article/review/4/231/" class="link_more">
+                                <i class="fa-regular fa-plus" style="color: #7d7d7d;"></i>
+                            </a>
+                        </div>
+                    </li>
+                    
+                    <li class="swiper-slide">
+                        <div class="review_img">
+                            <a>
+                                <img src="./img/Review/c.jpg" alt=""></a>
+                            </a>
+                        </div>
+                        <div class="txt">  
+                            <div class="tit_box">
+                            	<div class="tit_img">
+                                    <a>
+                                        <img src="./img/Review/review_05.jpeg" alt="">
+                                    </a>
+                        		</div>
+                                <div class="tit_pd">
+                                    <p>각질, 모공 마스터 고수 패드 70매, 룰루진 엘리트</p>
+                                    <div class="point_wrap">
+                                        <span>
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                        </span>
+                                    </div>
+                        		</div>
+                            </div>
+                            <h3 class="subject">
+                                <a>오호 이것봐라?</a>
+                            </h3>
+                            <span class="cate"></span>
+                            <p class="cont">고수 패드… 이것 봐라?고수추출물?근데 고수 냄새 1도 안나.패드는 와플형 패드라너무 잘 닦이잖아,너….진짜 고수 맞구나? ( ͡° ͜ʖ ͡°) ﻿패드계 쌉고수, 룰루진 모공패드</p>
+                            <a class="link_more">
+                                
+                                <i class="fa-regular fa-plus" style="color: #7d7d7d;"></i>
+                            </a>
+                        </div>
+                    </li>
+                    
+                    <li class="swiper-slide">
+                        <div class="review_img">
+                            <a>
+                                <img src="./img/Review/d.jpg" alt="">
+                        </div>
+                        <div class="txt">  
+                            <div class="tit_box">
+                            	<div class="tit_img">
+                                   <a>
+                                    <img src="./img/Review/review_06.jpeg" alt="">
+                        		</div>
+                                <div class="tit_pd">
+                                    <p>각질, 모공 마스터 고수 패드 70매, 룰루진 엘리트</p>
+                                    <div class="point_wrap">
+                                        <span>
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                        </span>
+                                    </div>
+                        		</div>
+                            </div>
+                            <h3 class="subject">
+                                <a>모공에 고수가 좋았다니!</a>
+                            </h3>
+                            <span class="cate"></span>
+                            <p class="cont">우와...고수가 모공에 좋다는걸 처음 느껴봤어요.왜 좋지? 어떤 성분인거지? 공부 좀 해보고 다시 돌아올게요.피부에 살짝 광택이 도는데 모공이 깨끗해져서 인거 같아요.이거이거 물건이네요!!!!전 이제 스킨 못쓸거 같아요.사 놓은 &nbsp;화장솜처리가 고민되네요.</p>
+                            <a class="link_more">
+                                <i class="fa-regular fa-plus" style="color: #7d7d7d;"></i>
+                            </a>
+                        </div>
+                    </li>
+
+                    <li class="swiper-slide">
+                        <div class="review_img">
+                            <a>
+                                <img src="./img/Review/a.jpg" alt="">
+                            </a>
+                        </div>
+                        <div class="txt">  
+                            <div class="tit_box">
+                            	<div class="tit_img">
+                                   <a>
+                                    <img src="./img/Review/review_09.jpeg" alt="">
+                                </a>
+                        		</div>
+                                <div class="tit_pd">
+                                    <p>트리진세노믹스 매끈보들 클렌징젤 160ml, 룰루진 엘리트</p>
+                                    <div class="point_wrap">
+                                        <span>
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                        </span>
+                                    </div>
+                        		</div>
+                            </div>
+                            <h3 class="subject">
+                                <a>
+                                    맨들맨들 조아용
+                                </a>
+                            </h3>
+                            <span class="cate"></span>
+                            <p class="cont">젤로된 제품은 생소했는데계속 쓰다보니까 쫀득하게 착 클렌징 되는 느낌이라 좋아요더 잘 세정되는 느낌?쓰고나서 피부가 부들부들해져서 좋네용 ㅎㅎ 열심히 써볼게요</p>
+                            <a class="link_more">
+                                <i class="fa-regular fa-plus" style="color: #7d7d7d;"></i>
+                            </a>
+                        </div>
+                    </li> 
+                    
+                    <li class="swiper-slide">
+                        <div class="review_img">
+                            <a>
+                                <img src="./img/Review/c.jpg" alt=""></a>
+                            </a>
+                        </div>
+                        <div class="txt">  
+                            <div class="tit_box">
+                            	<div class="tit_img">
+                                   <a>
+                                    <img src="//lulugine.com/file_data/chacha101/gallery/2023/11/30/ddb38955ff38d488c164c5f958a10271.jpeg" alt="">
+                                </a>
+                        		</div>
+                                <div class="tit_pd">
+                                    <p>히아루로닉 수분 진정 에너지 앰플 30ml, 룰루진 엘리트</p>
+                                    <div class="point_wrap">
+                                        <span>
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                        </span>
+                                    </div>
+                        		</div>
+                            </div>
+                            <h3 class="subject">
+                                <a>
+                                    겨울엔 앰플 필수
+                                </a>
+                            </h3>
+                            <span class="cate"></span>
+                            <p class="cont">지독한 극건성 인간인 저 .. 겨울만 되면 피부가 일어나고 붉어지고 난리도 아닌데요 ㅠ 그래서 무조건 수분감 + 촉촉함을 1순위로 두고 케어제품을 고릅니당이번 겨울엔 이걸로 가려구요 촉촉하고 쫀득하고 넘 맘에 들어요 한병 다쓰면&nbsp;더쓸게요 ㅠ</p>
+                            <a class="link_more">
+                                <i class="fa-regular fa-plus" style="color: #7d7d7d;"></i>
+                            </a>
+                        </div>
+                    </li>
+
+                    <li class="swiper-slide">
+                        <div class="review_img">
+                            <a>
+                                <img src="./img/Review/a.jpg" alt="">
+                            </a>
+                        </div>
+                        <div class="txt">  
+                            <div class="tit_box">
+                            	<div class="tit_img">
+                                    <a>
+                                        <img src="./img/Review/review_09.jpeg" alt="">
+                                    </a>
+                        		</div>
+                                <div class="tit_pd">
+                                    <p>100시간 세라마이드 바디코팅 로션 120ml, 룰루진 엘리트</p>
+                                    <div class="point_wrap">
+                                        <span>
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                        </span>
+                                    </div>
+                        		</div>
+                            </div>
+                            <h3 class="subject">
+                                <a>
+                                촉촉합니당
+                                </a>
+                            </h3>
+                            <span class="cate"></span>
+                            <p class="cont">겨울만 되면 온몸이 건조하게 일어나서 바디로션 필수인데요..추천받아 써봤는데 발림성도 좋고 촉촉하고 좋아요! 잘 스며들고요 겨울 내내 쓰려구요그리고 향에도 민감한 편인데 포근하고 맘에 들어요.. 굿굿</p>
+                            <a class="link_more">
+                                <i class="fa-regular fa-plus" style="color: #7d7d7d;"></i>
+                            </a>
+                        </div>
+                    </li>
+
+                    <li class="swiper-slide">
+                        <div class="review_img">
+                            <a>
+                                <img src="./img/Review/c.jpg" alt="">
+                            </a>
+                        </div>
+                        <div class="txt">  
+                            <div class="tit_box">
+                            	<div class="tit_img">
+                                    <a>
+                                        <img src="./img/Review/review_05.jpeg" alt="">
+                                    </a>
+                        		</div>
+                                <div class="tit_pd">
+                                    <p>각질, 모공 마스터 고수 패드 70매, 룰루진 엘리트</p>
+                                    <div class="point_wrap">
+                                        <span>
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                        </span>
+                                    </div>
+                        		</div>
+                            </div>
+                            <h3 class="subject">
+                                <a>
+                                    패드 좋아요!
+                                </a>
+                            </h3>
+                            <span class="cate"></span>
+                            <p class="cont">사고 나서 꾸준히 쓰고 있어요한쪽 면으로 각질 없애고 나머지 면으로 얼굴 붙이고 머리 말리면 딱이에요 ㅎㅎ일단 촉촉하니 잘 스며들어서 좋고 향도 좋네요!!</p>
+                            <a class="link_more">
+                                <i class="fa-regular fa-plus" style="color: #7d7d7d;"></i>
+                            </a>
+                        </div>
+                    </li>
+
+                    <li class="swiper-slide">
+                        <div class="review_img">
+                            <a>
+                                <img src="./img/Review/c.jpg" alt="">
+                            </a>
+                        </div>
+                        <div class="txt">  
+                            <div class="tit_box">
+                            	<div class="tit_img">
+                                   <a>
+                                    <img src="./img/Review/review_03.jpeg" alt="">
+                                </a>
+                        		</div>
+                                <div class="tit_pd">
+                                    <p>각질, 모공 마스터 고수 패드 70매, 룰루진 엘리트</p>
+                                    <div class="point_wrap">
+                                        <span>
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                        </span>
+                                    </div>
+                        		</div>
+                            </div>
+                            <h3 class="subject"><a>수고했어 오늘도</a></h3>
+                            <span class="cate"></span>
+                            <p class="cont">집에 들어왔을 때 샤워하고 홍조있을 때샤워하고 얼굴에 세장 척척척 올려놓고 쉬어요..근데 이거 부작용이 있는데자꾸 이름때문에 쌀국수가 먹고 싶어짐-암튼 지금도 두볼과 이마 시원-</p>
+                            <a class="link_more">
+                                <i class="fa-regular fa-plus" style="color: #7d7d7d;"></i>
+                            </a>
+                        </div>
+                    </li>
+
+                    <li class="swiper-slide">
+                        <div class="review_img">
+                            <a href="/article/review/4/232/">
+                                <img src="./img/Review/d.jpg" alt="">
+                            </a>
+                        </div>
+                        <div class="txt">  
+                            <div class="tit_box">
+                            	<div class="tit_img">
+                                   <a href="/article/review/4/232/">
+                                    <img src="//lulugine.com/file_data/chacha101/gallery/2023/11/29/3e6e1efd64fde9174e4a2be4b43720d2.jpg" alt="">
+                                </a>
+                        		</div>
+                                <div class="tit_pd">
+                                    <p>100시간 세라마이드 바디코팅 로션 120ml, 룰루진 엘리트</p>
+                                    <div class="point_wrap">
+                                        <span>
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                        </span>
+                                    </div>
+                        		</div>
+                            </div>
+                            <h3 class="subject"><a href="/article/review/4/232/">바디코팅이 제일 좋음</a></h3>
+                            <span class="cate"></span>
+                            <p class="cont">다이나세라 에이아이 바디로션이&nbsp;산것 중에 가장 맘에들어요세타필 젤크림이랑 번갈아 쓰는데수분감은 바디코팅로션이 더 오래가여대용량 펌프로 있으면 좋을거같아요</p>
+                            <a href="/article/review/4/232/" class="link_more">
+                                <i class="fa-regular fa-plus" style="color: #7d7d7d;"></i>
+                            </a>
+                        </div>
+                    </li>
+
+                    <li class="swiper-slide">
+                        <div class="review_img">
+                            <a href="/article/review/4/231/">
+                                <img src="./img/Review/c.jpg" alt=""></a>
+                            </a>
+                        </div>
+                        <div class="txt">  
+                            <div class="tit_box">
+                            	<div class="tit_img">
+                                   <a href="/article/review/4/231/">
+                                    <img src="./img/Review/review_03.jpeg" alt="">
+                                </a>
+                        		</div>
+                                <div class="tit_pd">
+                                    <p>히아루로닉 수분 진정 에너지 앰플 30ml, 룰루진 엘리트</p>
+                                    <div class="point_wrap">
+                                        <span>
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                        </span>
+                                    </div>
+                        		</div>
+                            </div>
+                            <h3 class="subject"><a href="/article/review/4/231/">앰플코팅</a></h3>
+                            <span class="cate"></span>
+                            <p class="cont">2주 째인데 느낌으로 향은 맑은 복숭아 향? 아주 옅은데 은은한두 스포이드 정도는 해서전체적으로 부족감없이 바르고 있고제일 좋은건 눈시림 없어서 좋아요쫀쫀한 느낌 보단 수분막이 생긴느낌인데아무래도 로션 덧발라서 꼭 마무리!&nbsp;</p>
+                            <a href="/article/review/4/231/" class="link_more">
+                                <i class="fa-regular fa-plus" style="color: #7d7d7d;"></i>
+                            </a>
+                        </div>
+                    </li>
+
+                    <li class="swiper-slide">
+                        <div class="review_img">
+                            <a>
+                                <img src="./img/Review/a.jpg" alt="">
+                            </a>
+                        </div>
+                        <div class="txt">  
+                            <div class="tit_box">
+                            	<div class="tit_img">
+                                   <a>
+                                    <img src="//lulugine.com/file_data/chacha101/gallery/2023/11/29/cb477343f464b2f3832539d2c85719ea.jpg" alt="">
+                                </a>
+                        		</div>
+                                <div class="tit_pd">
+                                    <p>트리진세노믹스 매끈보들 클렌징젤 160ml, 룰루진 엘리트</p>
+                                    <div class="point_wrap">
+                                        <span>
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                        </span>
+                                    </div>
+                        		</div>
+                            </div>
+                            <h3 class="subject"><a>연수로 세안한거 같은 부들부들함</a></h3>
+                            <span class="cate"></span>
+                            <p class="cont">요즘은 잘 안쓰는데 연수로 세안하면 매끈거렸던 느낌으로 세안 마무리아침 세안용으로 쓰려 했는데&nbsp;자기 전 부들부들 거리는 수분감이 좋아서나이트클렌저로 일주일 째 사용 중메이크업 평소에 살짝하고 마무리 세안 후 뽀드득한 느낌 싫어하시는 분들께 추천세안 후 히아루로닉 수분 진정 앰플바르고바디코팅로션 바르는게 루틴됐어여</p>
+                            <a class="link_more">
+                                <i class="fa-regular fa-plus" style="color: #7d7d7d;"></i>
+                            </a>
+                        </div>
+                    </li>
+
+                    <li class="swiper-slide">
+                        <div class="review_img">
+                            <a>
+                                <img src="./img/Review/a.jpg" alt="">
+                            </a>
+                        </div>
+                        <div class="txt">  
+                            <div class="tit_box">
+                            	<div class="tit_img">
+                                   <a>
+                                    <img src="./img/Review/review_08.jpeg" alt="">
+                                </a>
+                        		</div>
+                                <div class="tit_pd">
+                                    <p>트리진세노믹스 매끈보들 클렌징젤 160ml, 룰루진 엘리트</p>
+                                    <div class="point_wrap">
+                                        <span>
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                        </span>
+                                    </div>
+                        		</div>
+                            </div>
+                            <h3 class="subject"><a>제목 잘 지었어요. 진짜 매끈보들!!</a></h3>
+                            <span class="cate"></span>
+                            <p class="cont">두 단어로 말하면 딱 매끈보들!!오일같이 잘 닦이면서 끝은 보들하게폼으로는 느낄수없는 느낌!!오일은 또 너무 무겁고딱 그 중간에서 매끈보들해요</p>
+                            <a class="link_more">
+                                <i class="fa-regular fa-plus" style="color: #7d7d7d;"></i>
+                            </a>
+                        </div>
+                    </li>
+
+                    <li class="swiper-slide">
+                        <div class="review_img">
+                            <a>
+                                <img src="./img/Review/d.jpg" alt="">
+                            </a>
+                        </div>
+                        <div class="txt">  
+                            <div class="tit_box">
+                            	<div class="tit_img">
+                                   <a>
+                                    <img src="./img/Review/review_11.jpeg" alt="">
+                                </a>
+                        		</div>
+                                <div class="tit_pd">
+                                    <p>100시간 세라마이드 바디코팅 로션 120ml, 룰루진 엘리트</p>
+                                    <div class="point_wrap">
+                                        <span>
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                        </span>
+                                    </div>
+                        		</div>
+                            </div>
+                            <h3 class="subject"><a>너무 라이트하다고 생각했는데 아니었어요</a></h3>
+                            <span class="cate"></span>
+                            <p class="cont">바를때 너무 발림성이 좋아서 겨울에 쓰긴 좀 라이트한 했는데며칠 발라보니 아니에요!!날씨 엄청 추운데 안 건조해요.신기한 경험이네요. 이게 성분이 좋다는 건가봐요.이건 써봐야 알거 같아요.말로는 설명이 안되네요</p>
+                            <a class="link_more">
+                                <i class="fa-regular fa-plus" style="color: #7d7d7d;"></i>
+                            </a>
+                        </div>
+                    </li>
+
+                    <li class="swiper-slide">
+                        <div class="review_img">
+                            <a>
+                                <img src="./img/Review/c.jpg" alt=""></a>
+                            </a>
+                        </div>
+                        <div class="txt">  
+                            <div class="tit_box">
+                            	<div class="tit_img">
+                                   <a>
+                                    <img src="./img/Review/review_05.jpeg" alt="">
+                                </a>
+                        		</div>
+                                <div class="tit_pd">
+                                    <p>히아루로닉 수분 진정 에너지 앰플 30ml, 룰루진 엘리트</p>
+                                    <div class="point_wrap">
+                                        <span>
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                        </span>
+                                    </div>
+                        		</div>
+                            </div>
+                            <h3 class="subject"><a>찐후기. 남편이 자꾸 훔쳐써요.</a></h3>
+                            <span class="cate"></span>
+                            <p class="cont">남편이 맨날 너만 좋은거 바르냐고 하더니병이 이뻐서인지 저 앰플을 훔쳐쓰더라구요.3일쯤 쓰더니 자기 화장품 다 버리라며....ㅋㅋㅋㅋ여자들이 좋은거 자기만 쓰려고 남자화장품을 만든거래요.가벼우면서 피부를 쫀득하게 한다고 좋아라 합니다.혼자 몰래 쓰려고 했는데 돈 2배로 들게 생겼어요.ㅡㅡ좀 아깝긴 하지만 남편에게도 강추해요</p>
+                            <a class="link_more">
+                                <i class="fa-regular fa-plus" style="color: #7d7d7d;"></i>
+                            </a>
+                        </div>
+                    </li>
+
+                    <li class="swiper-slide">
+                        <div class="review_img">
+                            <a>
+                                <img src="./img/Review/c.jpg" alt="">
+                            </a>
+                        </div>
+                        <div class="txt">  
+                            <div class="tit_box">
+                            	<div class="tit_img">
+                                   <a>
+                                    <img src="./img/Review/review_03.jpeg" alt="">
+                                </a>
+                        		</div>
+                                <div class="tit_pd">
+                                    <p>각질, 모공 마스터 고수 패드 70매, 룰루진 엘리트</p>
+                                    <div class="point_wrap">
+                                        <span>
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                        </span>
+                                    </div>
+                        		</div>
+                            </div>
+                            <h3 class="subject"><a>모공에 고수가 좋았다니!</a></h3>
+                            <span class="cate"></span>
+                            <p class="cont">우와...고수가 모공에 좋다는걸 처음 느껴봤어요.왜 좋지? 어떤 성분인거지? 공부 좀 해보고 다시 돌아올게요.피부에 살짝 광택이 도는데 모공이 깨끗해져서 인거 같아요.이거이거 물건이네요!!!!전 이제 스킨 못쓸거 같아요.사 놓은 &nbsp;화장솜처리가 고민되네요.</p>
+                            <a class="link_more">
+                                <i class="fa-regular fa-plus" style="color: #7d7d7d;"></i>
+                            </a>
+                        </div>
+                    </li>
+ 
+                    <li class="swiper-slide">
+                        <div class="review_img">
+                            <a>
+                                <img src="./img/Review/a.jpg" alt="">
+                            </a>
+                        </div>
+                        <div class="txt">  
+                            <div class="tit_box">
+                            	<div class="tit_img">
+                                   <a>
+                                    <img src="./img/Review/review_09.jpeg" alt="">
+                                </a>
+                        		</div>
+                                <div class="tit_pd">
+                                    <p>트리진세노믹스 매끈보들 클렌징젤 160ml, 룰루진 엘리트</p>
+                                    <div class="point_wrap">
+                                        <span>
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                        </span>
+                                    </div>
+                        		</div>
+                            </div>
+                            <h3 class="subject"><a>맨들맨들 조아용</a></h3>
+                            <span class="cate"></span>
+                            <p class="cont">젤로된 제품은 생소했는데계속 쓰다보니까 쫀득하게 착 클렌징 되는 느낌이라 좋아요더 잘 세정되는 느낌?쓰고나서 피부가 부들부들해져서 좋네용 ㅎㅎ 열심히 써볼게요</p>
+                            <a class="link_more">
+                                <i class="fa-regular fa-plus" style="color: #7d7d7d;"></i>
+                            </a>
+                        </div>
+                    </li>
+
+                    <li class="swiper-slide">
+                        <div class="review_img">
+                            <a>
+                                <img src="./img/Review/c.jpg" alt=""></a>
+                            </a>
+                        </div>
+                        <div class="txt">  
+                            <div class="tit_box">
+                            	<div class="tit_img">
+                                   <a>
+                                    <img src="./img/Review/review_03.jpeg" alt="">
+                                </a>
+                        		</div>
+                                <div class="tit_pd">
+                                    <p>히아루로닉 수분 진정 에너지 앰플 30ml, 룰루진 엘리트</p>
+                                    <div class="point_wrap">
+                                        <span>
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                        </span>
+                                    </div>
+                        		</div>
+                            </div>
+                            <h3 class="subject">
+                                <a>
+                                    겨울엔 앰플 필수
+                                </a>
+                            </h3>
+                            <span class="cate"></span>
+                            <p class="cont">지독한 극건성 인간인 저 .. 겨울만 되면 피부가 일어나고 붉어지고 난리도 아닌데요 ㅠ 그래서 무조건 수분감 + 촉촉함을 1순위로 두고 케어제품을 고릅니당이번 겨울엔 이걸로 가려구요 촉촉하고 쫀득하고 넘 맘에 들어요 한병 다쓰면&nbsp;더쓸게요 ㅠ</p>
+                            <a class="link_more">
+                                <i class="fa-regular fa-plus" style="color: #7d7d7d;"></i>
+                            </a>
+                        </div>
+                    </li>
+
+                    <li class="swiper-slide">
+                        <div class="review_img">
+                            <a>
+                                <img src="./img/Review/a.jpg" alt="">
+                            </a>
+                        </div>
+                        <div class="txt">  
+                            <div class="tit_box">
+                            	<div class="tit_img">
+                                    <a>
+                                        <img src="./img/Review/review_09.jpeg" alt="">
+                                    </a>
+                        		</div>
+                                <div class="tit_pd">
+                                    <p>100시간 세라마이드 바디코팅 로션 120ml, 룰루진 엘리트</p>
+                                    <div class="point_wrap">
+                                        <span>
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                        </span>
+                                    </div>
+                        		</div>
+                            </div>
+                            <h3 class="subject"><a>촉촉합니당</a></h3>
+                            <span class="cate"></span>
+                            <p class="cont">겨울만 되면 온몸이 건조하게 일어나서 바디로션 필수인데요..추천받아 써봤는데 발림성도 좋고 촉촉하고 좋아요! 잘 스며들고요 겨울 내내 쓰려구요그리고 향에도 민감한 편인데 포근하고 맘에 들어요.. 굿굿</p>
+                            <a class="link_more">
+                                <i class="fa-regular fa-plus" style="color: #7d7d7d;"></i>
+                            </a>
+                        </div>
+                    </li>
+
+                    <li class="swiper-slide">
+                        <div class="review_img">
+                            <a>
+                                <img src="./img/Review/c.jpg" alt="">
+                            </a>
+                        </div>
+                        <div class="txt">  
+                            <div class="tit_box">
+                            	<div class="tit_img">
+                                    <a>
+                                        <img src="./img/Review/review_05.jpeg" alt="">
+                                    </a>
+                        		</div>
+                                <div class="tit_pd">
+                                    <p>각질, 모공 마스터 고수 패드 70매, 룰루진 엘리트</p>
+                                    <div class="point_wrap">
+                                        <span>
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                        </span>
+                                    </div>
+                        		</div>
+                            </div>
+                            <h3 class="subject"><a>패드 좋아요!</a></h3>
+                            <span class="cate"></span>
+                            <p class="cont">사고 나서 꾸준히 쓰고 있어요한쪽 면으로 각질 없애고 나머지 면으로 얼굴 붙이고 머리 말리면 딱이에요 ㅎㅎ일단 촉촉하니 잘 스며들어서 좋고 향도 좋네요!!</p>
+                            <a class="link_more">
+                                <i class="fa-regular fa-plus" style="color: #7d7d7d;"></i>
+                            </a>
+                        </div>
+                    </li>
+
+                    <li class="swiper-slide">
+                        <div class="review_img">
+                            <a>
+                                <img src="./img/Review/c.jpg" alt="">
+                            </a>
+                        </div>
+                        <div class="txt">  
+                            <div class="tit_box">
+                            	<div class="tit_img">
+                                   <a>
+                                    <img src="//lulugine.com/file_data/chacha101/gallery/2023/11/29/2904ee7eb739bb7a728ca15277d83e4b.jpg" alt="">
+                                </a>
+                        		</div>
+                                <div class="tit_pd">
+                                    <p>각질, 모공 마스터 고수 패드 70매, 룰루진 엘리트</p>
+                                    <div class="point_wrap">
+                                        <span>
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                        </span>
+                                    </div>
+                        		</div>
+                            </div>
+                            <h3 class="subject"><a>수고했어 오늘도</a></h3>
+                            <span class="cate"></span>
+                            <p class="cont">집에 들어왔을 때 샤워하고 홍조있을 때샤워하고 얼굴에 세장 척척척 올려놓고 쉬어요..근데 이거 부작용이 있는데자꾸 이름때문에 쌀국수가 먹고 싶어짐-암튼 지금도 두볼과 이마 시원-</p>
+                            <a class="link_more">
+                                <i class="fa-regular fa-plus" style="color: #7d7d7d;"></i>
+                            </a>
+                        </div>
+                    </li>
+
+                    <li class="swiper-slide">
+                        <div class="review_img">
+                            <a href="/article/review/4/232/">
+                                <img src="./img/Review/d.jpg" alt="">
+                            </a>
+                        </div>
+                        <div class="txt">  
+                            <div class="tit_box">
+                            	<div class="tit_img">
+                                   <a href="/article/review/4/232/">
+                                    <img src="//lulugine.com/file_data/chacha101/gallery/2023/11/29/3e6e1efd64fde9174e4a2be4b43720d2.jpg" alt="">
+                                </a>
+                        		</div>
+                                <div class="tit_pd">
+                                    <p>100시간 세라마이드 바디코팅 로션 120ml, 룰루진 엘리트</p>
+                                    <div class="point_wrap">
+                                        <span>
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                            <img src="./img/star.png" alt="" class="ec-common-rwd-image">
+                                        </span>
+                                    </div>
+                        		</div>
+                            </div>
+                            <h3 class="subject"><a>바디코팅이 제일 좋음</a></h3>
+                            <span class="cate"></span>
+                            <p class="cont">다이나세라 에이아이 바디로션이&nbsp;산것 중에 가장 맘에들어요세타필 젤크림이랑 번갈아 쓰는데수분감은 바디코팅로션이 더 오래가여대용량 펌프로 있으면 좋을거같아요</p>
+                            <a href="/article/review/4/232/" class="link_more">
+                                <i class="fa-regular fa-plus" style="color: #7d7d7d;"></i>
+                            </a>
+                        </div>
+                    </li>
+                </ul>
+                <span class="swiper-notification" aria-live="assertive" aria-atomic="true"></span>
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- instagram -->
+    <div class="section SC07 popUp">
+        <div class="title">
+            <span>Instagram</span>
+            <span class="sub">@ lulugine.official</span>
+        </div>
+        <div class="sns_wrap">
+            <div class="sns">
+                <i class="fa-solid fa-video"></i>
+                <img src="./img/Instagram/sns_07.jpg" alt="">
+                <div class="snsBtn">
+                    <div class="btnWrap">
+                        <a>
+                            <img src="./img/logo/likeIco.png">
+                        </a>
+                        <a>
+                            <img src="./img/logo/commentIco.png">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="sns">
+                <i class="fa-solid fa-video"></i>
+                <img src="./img/Instagram/sns_08.jpg" alt="">
+                <div class="snsBtn">
+                    <div class="btnWrap">
+                        <a>
+                            <img src="./img/logo/likeIco.png">
+                        </a>
+                        <a>
+                            <img src="./img/logo/commentIco.png">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="sns">
+                <i class="fa-solid fa-video"></i>
+                <img src="./img/Instagram/sns_09.jpg" alt="">
+                <div class="snsBtn">
+                    <div class="btnWrap">
+                        <a>
+                            <img src="./img/logo/likeIco.png">
+                        </a>
+                        <a>
+                            <img src="./img/logo/commentIco.png">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="sns">
+                <i class="fa-solid fa-video"></i>
+                <img src="./img/Instagram/sns_10.jpg" alt="">
+                <div class="snsBtn">
+                    <div class="btnWrap">
+                        <a>
+                            <img src="./img/logo/likeIco.png">
+                        </a>
+                        <a>
+                            <img src="./img/logo/commentIco.png">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="sns">
+                <img src="./img/Instagram/sns_11.jpg" alt="">
+                <div class="snsBtn">
+                    <div class="btnWrap">
+                        <a>
+                            <img src="./img/logo/likeIco.png">
+                        </a>
+                        <a>
+                            <img src="./img/logo/commentIco.png">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="sns">
+                <img src="./img/Instagram/sns_12.jpg" alt="">
+                <div class="snsBtn">
+                    <div class="btnWrap">
+                        <a>
+                            <img src="./img/logo/likeIco.png">
+                        </a>
+                        <a>
+                            <img src="./img/logo/commentIco.png">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="sns">
+                <img src="./img/Instagram/sns_13.jpg" alt="">
+                <div class="snsBtn">
+                    <div class="btnWrap">
+                        <a>
+                            <img src="./img/logo/likeIco.png">
+                        </a>
+                        <a>
+                            <img src="./img/logo/commentIco.png">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="sns">
+                <img src="./img/Instagram/sns_14.jpg" alt="">
+                <div class="snsBtn">
+                    <div class="btnWrap">
+                        <a>
+                            <img src="./img/logo/likeIco.png">
+                        </a>
+                        <a>
+                            <img src="./img/logo/commentIco.png">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="sns">
+                <img src="./img/Instagram/sns_15.jpg" alt="">
+                <div class="snsBtn">
+                    <div class="btnWrap">
+                        <a>
+                            <img src="./img/logo/likeIco.png">
+                        </a>
+                        <a>
+                            <img src="./img/logo/commentIco.png">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="sns">
+                <img src="./img/Instagram/sns_16.jpg" alt="">
+                <div class="snsBtn">
+                    <div class="btnWrap">
+                        <a>
+                            <img src="./img/logo/likeIco.png">
+                        </a>
+                        <a>
+                            <img src="./img/logo/commentIco.png">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="sns">
+                <img src="./img/Instagram/sns_17.jpg" alt="">
+                <div class="snsBtn">
+                    <div class="btnWrap">
+                        <a>
+                            <img src="./img/logo/likeIco.png">
+                        </a>
+                        <a>
+                            <img src="./img/logo/commentIco.png">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="sns">
+                <img src="./img/Instagram/sns_18.jpg" alt="">
+                <div class="snsBtn">
+                    <div class="btnWrap">
+                        <a>
+                            <img src="./img/logo/likeIco.png">
+                        </a>
+                        <a>
+                            <img src="./img/logo/commentIco.png">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="sns">
+                <img src="./img/Instagram/sns_19.jpg" alt="">
+                <div class="snsBtn">
+                    <div class="btnWrap">
+                        <a>
+                            <img src="./img/logo/likeIco.png">
+                        </a>
+                        <a>
+                            <img src="./img/logo/commentIco.png">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="sns">
+                <img src="./img/Instagram/sns_20.jpg" alt="">
+                <div class="snsBtn">
+                    <div class="btnWrap">
+                        <a>
+                            <img src="./img/logo/likeIco.png">
+                        </a>
+                        <a>
+                            <img src="./img/logo/commentIco.png">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="sns">
+                <img src="./img/Instagram/sns_21.jpg" alt="">
+                <div class="snsBtn">
+                    <div class="btnWrap">
+                        <a>
+                            <img src="./img/logo/likeIco.png">
+                        </a>
+                        <a>
+                            <img src="./img/logo/commentIco.png">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="sns">
+                <img src="./img/Instagram/sns_22.jpg" alt="">
+                <div class="snsBtn">
+                    <div class="btnWrap">
+                        <a>
+                            <img src="./img/logo/likeIco.png">
+                        </a>
+                        <a>
+                            <img src="./img/logo/commentIco.png">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="sns">
+                <i class="fa-regular fa-note-sticky"></i>
+                <img src="./img/Instagram/sns_23.jpg" alt="">
+                <div class="snsBtn">
+                    <div class="btnWrap">
+                        <a>
+                            <img src="./img/logo/likeIco.png">
+                        </a>
+                        <a>
+                            <img src="./img/logo/commentIco.png">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="sns">
+                <i class="fa-solid fa-video"></i>
+                <img src="./img/Instagram/sns_24.jpg" alt="">
+                <div class="snsBtn">
+                    <div class="btnWrap">
+                        <a>
+                            <img src="./img/logo/likeIco.png">
+                        </a>
+                        <a>
+                            <img src="./img/logo/commentIco.png">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="sns">
+                <i class="fa-regular fa-note-sticky"></i>
+                <img src="./img/Instagram/sns_25.jpg" alt="">
+                <div class="snsBtn">
+                    <div class="btnWrap">
+                        <a>
+                            <img src="./img/logo/likeIco.png">
+                        </a>
+                        <a>
+                            <img src="./img/logo/commentIco.png">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="sns">
+                <i class="fa-regular fa-note-sticky"></i>
+                <img src="./img/Instagram/sns_26.jpg" alt="">
+                <div class="snsBtn">
+                    <div class="btnWrap">
+                        <a>
+                            <img src="./img/logo/likeIco.png">
+                        </a>
+                        <a>
+                            <img src="./img/logo/commentIco.png">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="sns">
+                <img src="./img/Instagram/sns_27.jpg" alt="">
+                <div class="snsBtn">
+                    <div class="btnWrap">
+                        <a>
+                            <img src="./img/logo/likeIco.png">
+                        </a>
+                        <a>
+                            <img src="./img/logo/commentIco.png">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="sns">
+                <i class="fa-regular fa-note-sticky"></i>
+                <img src="./img/Instagram/sns_28.jpg" alt="">
+                <div class="snsBtn">
+                    <div class="btnWrap">
+                        <a>
+                            <img src="./img/logo/likeIco.png">
+                        </a>
+                        <a>
+                            <img src="./img/logo/commentIco.png">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="sns">
+                <img src="./img/Instagram/sns_29.jpg" alt="">
+                <div class="snsBtn">
+                    <div class="btnWrap">
+                        <a>
+                            <img src="./img/logo/likeIco.png">
+                        </a>
+                        <a>
+                            <img src="./img/logo/commentIco.png">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="sns">
+                <img src="./img/Instagram/sns_30.jpg" alt="">
+                <div class="snsBtn">
+                    <div class="btnWrap">
+                        <a>
+                            <img src="./img/logo/likeIco.png">
+                        </a>
+                        <a>
+                            <img src="./img/logo/commentIco.png">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="sns">
+                <img src="./img/Instagram/sns_31.jpg" alt="">
+                <div class="snsBtn">
+                    <div class="btnWrap">
+                        <a>
+                            <img src="./img/logo/likeIco.png">
+                        </a>
+                        <a>
+                            <img src="./img/logo/commentIco.png">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="sns">
+                <img src="./img/Instagram/sns_32.jpg" alt="">
+                <div class="snsBtn">
+                    <div class="btnWrap">
+                        <a>
+                            <img src="./img/logo/likeIco.png">
+                        </a>
+                        <a>
+                            <img src="./img/logo/commentIco.png">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="sns">
+                <img src="./img/Instagram/sns_33.jpg" alt="">
+                <div class="snsBtn">
+                    <div class="btnWrap">
+                        <a>
+                            <img src="./img/logo/likeIco.png">
+                        </a>
+                        <a>
+                            <img src="./img/logo/commentIco.png">
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="sns">
+                <i class="fa-regular fa-note-sticky"></i>
+                <img src="./img/Instagram/sns_34.jpg" alt="">
+                <div class="snsBtn">
+                    <div class="btnWrap">
+                        <a>
+                            <img src="./img/logo/likeIco.png">
+                        </a>
+                        <a>
+                            <img src="./img/logo/commentIco.png">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- footer -->
+    <div class="section SC08">
+        <div class="ft_info">
+            <div class="ft_inner">
+
+                <div class="left">
+                    <div class="ft_logo">
+                        <a>
+                            <img src="./img/logo/luluLogo_ft.png" alt="룰루진">
+                        </a>    
+                    </div>
+                    <div class="txt ">
+                        <ul class="utilMenu">
+                            <li><a>브랜드 소개</a></li>
+                            <li><a>이용약관</a></li>
+                            <li><a>개인정보처리방침</a></li>
+                            <li><a>FAQ</a></li>
+                        </ul>
+                        <div class="address">	
+                            <span><b>(주) 디아이블</b> </span> <span><b>Ceo</b> 박창만</span>
+                            <span><b>사업자등록번호</b> 404-87-00784 <font><a onclick="window.open('http://www.ftc.go.kr/bizCommPop.do?wrkr_no=4048700784', 'bizCommPop', 'width=750, height=950;');return false;">[사업자정보확인]</a></font></span> <span><b>통신판매업 신고</b> 제 2019-용인기흥-1776호</span>
+                            <span><b>Tel</b> 070-4245-9393</span> <span><b>Fax</b> 031-8065-5253</span>
+                            <span><b>Address</b> 16954 경기도 용인시 기흥구 흥덕1로 13 (영덕동) 흥덕IT밸리 컴플렉스동 B동 1008호</span>
+                        </div>
+                        <div class="escrow">
+                            <p class="copyright style=" margin-top:10px="">Copyright © 2023 룰루진. All rights reserved.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="right">
+                    <div class="footer_cs ">
+                        <h3 class="tit">CUSTOMER SERVICE</h3>
+                        <p class="tel">070-4245-9393</p>
+                        <p>Week 09:00 ~ 18:00 (Lunch 12:00 ~ 13:00)</p>
+                        <div class="ft_bank">
+                            <h3 class="tit">BANK INFO</h3>
+                            <p>기업 660-032510-01-065<br>예금주: (주) 디아이블</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="fixed_btn">    
+        <a class="btn">
+            <i class="fa-solid fa-angle-up" style="color: #ffffff;"></i>
+        </a>
+    </div>
+
+    
+</body>
+</html>
